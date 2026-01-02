@@ -15,7 +15,7 @@ describe("POST/sum", () => {
   it("should return 411 if no inputs are provided", async () => {
     const res = await request(app).post("/sum").send({});
     expect(res.statusCode).toBe(411);
-    expect(res.body.message).toBe("Incorrect inputs");
+    expect(res.body.message).toBe("Input incorrect");
   });
 });
 
@@ -29,7 +29,7 @@ describe("GET/sum", () => {
       })
       .send();
     expect(res.statusCode).toBe(200);
-    expect(res.body).toBe(3);
+    expect(res.body.answer).toBe(3);
   })
 })
 
@@ -40,7 +40,7 @@ describe("POST/divide", () => {
       val1: 10,
       val2: 2
     })
-    expect(res.body.answer).toBe(5);
+    expect(res.body.ans).toBe(5);
   })
   it("should not work for divisor 0", async () => {
     const res = await request(app).post("/divide").send({
@@ -48,16 +48,17 @@ describe("POST/divide", () => {
       val2: 0
     })
     expect(res.statusCode).toBe(422);
+    expect(res.body.message).toBe("values which are dividing cannot be 0");
   })
 })
 
 //for mult
-describe("POST/mult" , ()=>{
-   it("should contain the mult of 2 nos" , async()=>{
-    const res = await request(app).post("mult").send({
-      val1 : 20,
-      val2 : 10,
+describe("POST/mult", () => {
+  it("should contain the mult of 2 nos", async () => {
+    const res = await request(app).post("/mult").send({
+      val1: 20,
+      val2: 10,
     })
-    expect(res.body.answer).toBe(200);
-   })
+    expect(res.body.ans).toBe(200);
+  })
 })
