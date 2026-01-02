@@ -46,7 +46,7 @@ app.post("/divide", (req, res) => {
     if (!parsedResponse.success) return res.status(411).json({
         message: " incorrect inputs"
     });
-    if (parsedResponse.data.val2 == 0) return res.json({
+    if (parsedResponse.data.val2 == 0) return res.status(422).json({
         message: "values which are dividing cannot be 0"
     });
     const ans = parsedResponse.data.val1 / parsedResponse.data.val2;
