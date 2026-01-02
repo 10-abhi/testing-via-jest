@@ -37,3 +37,34 @@ app.get("/sum", (req, res) => {
         answer
     })
 })
+
+//above , endpoints get and post are doing the same work
+//todo : add endpoints for multiply , divide 
+
+app.post("/divide", (req, res) => {
+    const parsedResponse = suminput.safeParse(req.body);
+    if (!parsedResponse.success) return res.status(411).json({
+        message: " incorrect inputs"
+    });
+    if (parsedResponse.data.val2 == 0) return res.json({
+        message: "values which are dividing cannot be 0"
+    });
+    const ans = parsedResponse.data.val1 / parsedResponse.data.val2;
+    res.json({
+        ans
+    });
+})
+
+//mult
+app.post("/mult", (req, res) => {
+    const parsedResponse = suminput.safeParse(req.body);
+    if (!parsedResponse.success) {
+        return res.status(422).json({
+            message: "Incorrect inputs"
+        });
+    }
+    const ans = parsedResponse.data.val1 * parsedResponse.data.val2;
+    res.json({
+        ans
+    });
+})
